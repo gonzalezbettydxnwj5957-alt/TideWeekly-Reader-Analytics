@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>潮汐周刊 · 读者分析</title>
+<link rel="stylesheet" href="style.css">
+<script src="icons.js" defer></script>
+<script src="data.js" defer></script>
+<script src="insights.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+  <path fill="#0E5A52" d="M0 0H36V36H0Z"/>
+  <path fill="#F7F6F2" d="M5 11L18 5V9L5 15ZM5 18L18 12V16L5 22ZM5 25L18 19V23L5 29ZM20 5L31 10V14L20 9ZM20 12L31 17V21L20 16ZM20 19L31 24V28L20 23Z"/>
+ </svg>潮汐周刊</div>
+ <span class="division">编辑部数据台</span>
+ <div class="actions">
+  <details id="datasets"><summary><i data-icon="Database"></i><span id="dataset"></span><i data-icon="ChevronDown"></i></summary>
+   <div class="popup">
+    <button id="demo">改版观察</button><button id="tiny">去重样例</button>
+    <button id="append"><i data-icon="FilePlus2"></i>追加 CSV</button>
+    <input id="upload" type="file" accept=".csv" hidden>
+   </div>
+  </details>
+  <button class="primary" id="export" aria-label="导出明细" title="导出明细 CSV"><i data-icon="Download"></i><span>导出明细</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div hidden id="notice" role="status"></div>
+ <section class="toolbar">
+  <div><h1>读者回访分析</h1><div id="comparison"></div></div>
+  <div class="filters">
+   <div id="ranges" class="switch"><button data-days="7">7 天</button><button data-days="14">14 天</button><button data-days="30">30 天</button></div>
+   <details id="calendar"><summary><i data-icon="CalendarDays"></i><span id="range"></span><i data-icon="ChevronDown"></i></summary>
+    <form id="dates" class="popup">
+     <label>开始日期<input type="date" id="start" required></label>
+     <label>结束日期<input type="date" id="end" required></label>
+     <div><button type="button" id="clear">清空</button><button class="primary">应用</button></div>
+    </form>
+   </details>
+   <label class="select"><i data-icon="ListFilter"></i><select aria-label="访问来源" id="source"><option value="">全部来源</option></select></label>
+  </div>
+ </section>
+ <section id="brief" aria-live="polite">
+  <div class="lead"><div id="context"></div><h2 id="finding"></h2><p id="explain"></p></div>
+  <div id="versus" aria-label="回访读者与独立访客的两期人数对比"></div>
+ </section>
+ <div id="metrics"></div>
+ <div class="plots">
+  <section class="panel trend">
+   <div class="panelTitle"><h2 id="metricTitle"></h2><div class="legend"><span>本期</span><span>上期</span></div></div>
+   <div id="chart"></div>
+  </section>
+  <section class="panel sources">
+   <div class="panelTitle"><h2>流量来源</h2><span class="muted">全部浏览量</span></div>
+   <div id="sources"></div>
+  </section>
+ </div>
+ <section class="panel attribution">
+  <div class="panelTitle"><h2>全站回访贡献</h2><span id="allocation"></span></div>
+  <div id="credits"></div>
+  <p class="muted" id="rule">按每位回访读者本期首次访问的来源归属，每人只计一次。此处始终统计全站。</p>
+ </section>
+ <section class="panel detail" id="details">
+  <div class="panelTitle">
+   <h2>访问明细</h2><span id="scope"></span><button id="release" hidden>查看全部</button>
+   <div class="tools">
+    <div class="switch" id="period"><button data-period="now">本期</button><button data-period="prev">上期</button></div>
+    <label class="search"><i data-icon="Search"></i><input type="search" id="query" placeholder="搜索访客或事件号" aria-label="搜索访客或事件号"></label>
+   </div>
+  </div>
+  <div id="table"></div>
+  <footer><span id="total"></span><div><button id="back" title="上一页" aria-label="上一页"><i data-icon="ChevronLeft"></i></button><span id="page"></span><button id="next" title="下一页" aria-label="下一页"><i data-icon="ChevronRight"></i></button></div></footer>
+ </section>
+ <p class="note">回访读者：在本期和紧邻的等长上期均出现的访客。来源筛选同时作用于两期。</p>
+</main>
+<dialog id="history" aria-labelledby="person">
+ <div class="panelTitle"><h2 id="person"></h2><button id="close" aria-label="关闭" title="关闭">×</button></div>
+ <div id="proof"></div>
+</dialog>
+</body></html>
